@@ -1,0 +1,179 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araba Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Araba Dünyası</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="favorites.html">Favoriler</a></li>
+                <li><a href="compare.html">Karşılaştır</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Hoş Geldiniz!</h2>
+        <p>En yeni ve en havalı arabaları keşfedin!</p>
+    </section>
+
+    <section id="gallery">
+        <h2>Araba Galerisi</h2>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Araba ara...">
+        </div>
+        <div class="filter-menu">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="spor">Spor</button>
+            <button class="filter-btn" data-filter="suv">SUV</button>
+            <button class="filter-btn" data-filter="klasik">Klasik</button>
+        </div>
+        <div class="gallery-container">
+            <div class="car-card" data-category="spor" data-id="spor">
+                <img src="img/Spor araba.jpg" alt="Araba 1">
+                <h3>Spor Araba</h3>
+                <p>Hız ve stilin mükemmel birleşimi.</p>
+                <a href="spor.html" class="detail-link">Detayları Gör</a>
+                <button class="favorite-btn">Favorilere Ekle</button>
+                <button class="compare-btn">Karşılaştırmaya Ekle</button>
+            </div>
+            <div class="car-card" data-category="suv" data-id="suv">
+                <img src="img/2024-suv-arabalar.webp" alt="Araba 2">
+                <h3>SUV</h3>
+                <p>Aileler için konfor ve güvenlik.</p>
+                <a href="suv.html" class="detail-link">Detayları Gör</a>
+                <button class="favorite-btn">Favorilere Ekle</button>
+                <button class="compare-btn">Karşılaştırmaya Ekle</button>
+            </div>
+            <div class="car-card" data-category="klasik" data-id="klasik">
+                <img src="img/cikartmalar-klasik-eski-model-araba-view.jpg" alt="Araba 3">
+                <h3>Klasik Araba</h3>
+                <p>Zamansız bir şıklık.</p>
+                <a href="Klasik.html" class="detail-link">Detayları Gör</a>
+                <button class="favorite-btn">Favorilere Ekle</button>
+                <button class="compare-btn">Karşılaştırmaya Ekle</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Araba Dünyası. Tüm hakları saklıdır.</p>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Filtreleme Menüsü
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const carCards = document.querySelectorAll('.car-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+                carCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Arama Çubuğu
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            carCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Favoriler
+        const favoriteButtons = document.querySelectorAll('.favorite-btn');
+        favoriteButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const card = button.closest('.car-card');
+                const carId = card.getAttribute('data-id');
+                const carTitle = card.querySelector('h3').textContent;
+                const carImage = card.querySelector('img').src;
+
+                let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+                if (!favorites.some(fav => fav.id === carId)) {
+                    favorites.push({ id: carId, title: carTitle, image: carImage });
+                    localStorage.setItem('favorites', JSON.stringify(favorites));
+                    button.textContent = 'Favorilerden Çıkar';
+                } else {
+                    favorites = favorites.filter(fav => fav.id !== carId);
+                    localStorage.setItem('favorites', JSON.stringify(favorites));
+                    button.textContent = 'Favorilere Ekle';
+                }
+            });
+        });
+
+        carCards.forEach(card => {
+            const carId = card.getAttribute('data-id');
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const button = card.querySelector('.favorite-btn');
+            if (favorites.some(fav => fav.id === carId)) {
+                button.textContent = 'Favorilerden Çıkar';
+            }
+        });
+
+        // Karşılaştırma
+        const compareButtons = document.querySelectorAll('.compare-btn');
+        compareButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const card = button.closest('.car-card');
+                const carId = card.getAttribute('data-id');
+                const carTitle = card.querySelector('h3').textContent;
+                const carImage = card.querySelector('img').src;
+
+                let compareList = JSON.parse(localStorage.getItem('compare') || '[]');
+                if (!compareList.some(item => item.id === carId)) {
+                    compareList.push({ id: carId, title: carTitle, image: carImage });
+                    localStorage.setItem('compare', JSON.stringify(compareList));
+                    button.textContent = 'Karşılaştırmadan Çıkar';
+                } else {
+                    compareList = compareList.filter(item => item.id !== carId);
+                    localStorage.setItem('compare', JSON.stringify(compareList));
+                    button.textContent = 'Karşılaştırmaya Ekle';
+                }
+            });
+        });
+
+        carCards.forEach(card => {
+            const carId = card.getAttribute('data-id');
+            const compareList = JSON.parse(localStorage.getItem('compare') || '[]');
+            const button = card.querySelector('.compare-btn');
+            if (compareList.some(item => item.id === carId)) {
+                button.textContent = 'Karşılaştırmadan Çıkar';
+            }
+        });
+    </script>
+</body>
+</html>
+```

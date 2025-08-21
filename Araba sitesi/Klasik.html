@@ -1,0 +1,86 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasik Araba - Araba Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Araba Dünyası - Klasik Araba</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="index.html#gallery">Galeri</a></li>
+                <li><a href="favorites.html">Favoriler</a></li>
+                <li><a href="compare.html">Karşılaştır</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="details">
+        <h2>Klasik Araba</h2>
+        <img src="img/cikartmalar-klasik-eski-model-araba-view.jpg" alt="Klasik Araba" class="detail-img">
+        <p>Zamansız bir şıklık. Bu klasik araba, 150 beygir gücü ve nostaljik tasarımıyla dikkat çekiyor.</p>
+        <a href="index.html#gallery" class="back-link">Galeriye Geri Dön</a>
+
+        <h3>Kullanıcı Yorumları</h3>
+        <form id="comment-form">
+            <label for="comment-name">İsim:</label><br>
+            <input type="text" id="comment-name" name="name" required><br>
+            <label for="comment-text">Yorum:</label><br>
+            <textarea id="comment-text" name="comment" rows="4" required></textarea><br>
+            <button type="submit">Yorum Gönder</button>
+        </form>
+        <div id="comments-container">
+            <!-- Yorumlar buraya eklenecek -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Araba Dünyası. Tüm hakları saklıdır.</p>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Yorumları yükle
+        const commentsContainer = document.getElementById('comments-container');
+        const commentForm = document.getElementById('comment-form');
+        const carId = 'klasik';
+
+        let comments = JSON.parse(localStorage.getItem(`comments_${carId}`) || '[]');
+        comments.forEach(comment => {
+            const commentDiv = document.createElement('div');
+            commentDiv.className = 'comment';
+            commentDiv.innerHTML = `<strong>${comment.name}</strong>: ${comment.text}`;
+            commentsContainer.appendChild(commentDiv);
+        });
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('comment-name').value;
+            const text = document.getElementById('comment-text').value;
+
+            comments.push({ name, text });
+            localStorage.setItem(`comments_${carId}`, JSON.stringify(comments));
+
+            const commentDiv = document.createElement('div');
+            commentDiv.className = 'comment';
+            commentDiv.innerHTML = `<strong>${name}</strong>: ${text}`;
+            commentsContainer.appendChild(commentDiv);
+
+            commentForm.reset();
+        });
+    </script>
+</body>
+</html>
+```

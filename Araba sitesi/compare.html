@@ -1,0 +1,119 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araba Karşılaştırma - Araba Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Araba Dünyası - Karşılaştırma</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="index.html#gallery">Galeri</a></li>
+                <li><a href="favorites.html">Favoriler</a></li>
+                <li><a href="compare.html">Karşılaştır</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="compare">
+        <h2>Araba Karşılaştırma</h2>
+        <table id="compare-table">
+            <thead>
+                <tr>
+                    <th>Özellik</th>
+                    <!-- Arabalar buraya dinamik olarak eklenecek -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Resim</td>
+                    <!-- Resimler buraya eklenecek -->
+                </tr>
+                <tr>
+                    <td>İsim</td>
+                    <!-- İsimler buraya eklenecek -->
+                </tr>
+                <tr>
+                    <td>Motor Gücü</td>
+                    <!-- Motor gücü buraya eklenecek -->
+                </tr>
+                <tr>
+                    <td>Hız (0-100 km/s)</td>
+                    <!-- Hız buraya eklenecek -->
+                </tr>
+            </tbody>
+        </table>
+        <p id="no-compare" style="display: none;">Henüz karşılaştırma için araba seçmediniz.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Araba Dünyası. Tüm hakları saklıdır.</p>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const compareTable = document.getElementById('compare-table');
+        const noCompareMessage = document.getElementById('no-compare');
+        const compareList = JSON.parse(localStorage.getItem('compare') || '[]');
+
+        const carDetails = {
+            spor: { motor: '300 HP', speed: '4 saniye' },
+            suv: { motor: '250 HP', speed: '6 saniye' },
+            klasik: { motor: '150 HP', speed: '8 saniye' }
+        };
+
+        if (compareList.length === 0) {
+            noCompareMessage.style.display = 'block';
+            compareTable.style.display = 'none';
+        } else {
+            const headerRow = compareTable.querySelector('thead tr');
+            compareList.forEach(car => {
+                const th = document.createElement('th');
+                th.textContent = car.title;
+                headerRow.appendChild(th);
+            });
+
+            const imageRow = compareTable.querySelector('tbody tr:nth-child(1)');
+            compareList.forEach(car => {
+                const td = document.createElement('td');
+                td.innerHTML = `<img src="${car.image}" alt="${car.title}" style="width: 100px; height: 60px; object-fit: cover;" onerror="this.src='img/placeholder.jpg'; this.alt='Görsel yüklenemedi';">`;
+                imageRow.appendChild(td);
+            });
+
+            const nameRow = compareTable.querySelector('tbody tr:nth-child(2)');
+            compareList.forEach(car => {
+                const td = document.createElement('td');
+                td.textContent = car.title;
+                nameRow.appendChild(td);
+            });
+
+            const motorRow = compareTable.querySelector('tbody tr:nth-child(3)');
+            compareList.forEach(car => {
+                const td = document.createElement('td');
+                td.textContent = carDetails[car.id]?.motor || 'Bilgi yok';
+                motorRow.appendChild(td);
+            });
+
+            const speedRow = compareTable.querySelector('tbody tr:nth-child(4)');
+            compareList.forEach(car => {
+                const td = document.createElement('td');
+                td.textContent = carDetails[car.id]?.speed || 'Bilgi yok';
+                speedRow.appendChild(td);
+            });
+        }
+    </script>
+</body>
+</html>
+```
